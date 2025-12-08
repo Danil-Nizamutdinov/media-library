@@ -3,24 +3,25 @@ import { apiUrlStatic } from '@/api'
 import useCardStore from '@/stores/cardStore'
 import { computed, ref, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
-import star from '@/assets/star.svg'
 import VModal from '../UI/VModal/VModal.vue'
 import VCard from '../VCard/VCard.vue'
+import type { ICard } from '@/types/main'
 
 const isCard = ref<boolean>(false)
 
-const openCard = () => {
+const route = useRoute()
+const cardStore = useCardStore()
+
+const cardId = computed(() => route.params.id)
+
+const openCard = (card: ICard) => {
+  cardStore.setCard(card)
   isCard.value = true
 }
 
 const closeCard = () => {
   isCard.value = false
 }
-
-const route = useRoute()
-const cardStore = useCardStore()
-
-const cardId = computed(() => route.params.id)
 
 watchEffect(() => {
   if (cardId.value) {
@@ -33,18 +34,18 @@ watchEffect(() => {
 
 <template>
   <div class="wrapper">
-    <div v-for="card in cardStore.cards" :key="card.id" class="card" @click="openCard">
+    <div v-for="card in cardStore.cards" :key="card.id" class="card" @click="openCard(card)">
       <img :src="apiUrlStatic + card.poster" alt="poster" class="img" />
       <div class="card_info">
         <p>{{ card.title }}</p>
       </div>
       <span class="rating">
-        <img :src="star" alt="rating" />
+        <img src="@/assets/star.svg" alt="rating" />
         {{ card.rating }}
       </span>
     </div>
     <VModal @close="closeCard" :isModal="isCard">
-      <!-- <VCard :card="" /> -->
+      <VCard @close="closeCard" />
     </VModal>
   </div>
 </template>

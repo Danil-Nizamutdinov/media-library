@@ -32,6 +32,7 @@ const auth = () => {
       placeholder="login"
       type="text"
       v-model="login"
+      wFull
     />
     <VInput class="item" placeholder="email" type="text" v-model="email" wFull />
     <VInput class="item" placeholder="password" type="password" v-model="password" wFull />
@@ -41,6 +42,7 @@ const auth = () => {
       placeholder="password"
       type="password"
       v-model="password2"
+      wFull
     />
     <VButton variant="light" class="item" type="submit">Продолжить</VButton>
   </form>

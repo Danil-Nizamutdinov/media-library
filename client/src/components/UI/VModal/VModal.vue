@@ -19,7 +19,7 @@ defineEmits(['close'])
   inset: 0;
 
   background-color: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(4px);
   pointer-events: none;
   transition: 0.2s all;
 }

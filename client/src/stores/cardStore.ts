@@ -5,6 +5,7 @@ import { ref } from 'vue'
 
 const useCardStore = defineStore('cardStore', () => {
   const cards = ref<ICard[]>([])
+  const currentCard = ref<ICard | null>(null)
 
   const createCards = async (formData: FormData) => {
     try {
@@ -34,7 +35,11 @@ const useCardStore = defineStore('cardStore', () => {
     }
   }
 
-  return { cards, getCards, createCards, getCardsInTab }
+  const setCard = (card: ICard) => {
+    currentCard.value = card
+  }
+
+  return { cards, currentCard, getCards, createCards, getCardsInTab, setCard }
 })
 
 export default useCardStore
