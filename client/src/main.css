@@ -1,0 +1,53 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+  /* Основные цвета фона */
+  --bg-main: #121212; /* Основной фон страницы */
+  --bg-elevated: #1e1e1e; /* Карточки, сайдбар, хедер, модалки */
+  --bg-input: #0a0a0a; /* Темные инпуты и поля форм */
+
+  /* Границы и разделители */
+  --border-subtle: #2a2a2a; /* Субтильные границы */
+  --border-hover: #3a3a3a; /* Ховер-состояния интерактивных элементов */
+
+  /* Акцентные цвета */
+  --accent-blue: #3b82f6; /* Основной синий акцент */
+  --accent-purple: #8b5cf6; /* Пурпурный акцент */
+  --accent-green: #10b981; /* Зеленый акцент */
+  --accent-red: #ef4444; /* Красный для ошибок и предупреждений */
+  --accent-yellow: #f59e0b; /* Желтый для предупреждений */
+  --accent-cyan: #06b6d4; /* Голубой для дополнительных акцентов */
+
+  /* Текст */
+  --text-primary: #e0e0e0; /* Основной текст */
+  --text-secondary: #a0a0a0; /* Вторичный текст */
+  --text-muted: #6b6b6b; /* Приглушенный текст */
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  color: var(--text-primary);
+  font-family: 'Inter', serif;
+  font-size: 14px;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+input {
+  border: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+}
+
+body {
+  background: var(--bg-main);
+}

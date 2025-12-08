@@ -1,7 +1,9 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1>You did it!</h1>
+  <div>
+    <RouterView />
+  </div>
 </template>
 
-<style scoped></style>
+<style></style>

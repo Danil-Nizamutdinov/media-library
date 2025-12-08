@@ -13,7 +13,7 @@ const path = require("path");
 const cronService = require("./src/services/cronService");
 
 app.use(express.json());
-app.use("/static", express.static(path.join(__dirname, "static")));
+app.use("/static", express.static(path.join(__dirname, "src/static")));
 app.use(cookieParser());
 app.use(
   cors({
